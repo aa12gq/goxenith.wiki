@@ -1,0 +1,104 @@
+程序结构参考Laravel框架
+
+```
+.
+├── app  // 程序具体逻辑代码
+│   ├── cmd  // 项目相关命令
+│   │   ├── cmd.go
+│   │   ├── make  // make 命令及子命令
+│   │   │   ├── make.go
+│   │   │   ├── make_cmd.go
+│   │   │   ├── make_schema.go
+│   │   │   └── stubs // make 命令的模板
+│   │   │       ├── cmd.stub
+│   │   │       └── schema
+│   │   │           └── schema.stub
+│   │   ├── migrate
+│   │   │   └── migrate.go
+│   │   └── serve
+│   │       └── serve.go
+│   ├── http // http 请求处理逻辑
+│   │   ├── controllers // 控制器，存放 API 和视图控制器
+│   │   │   └── api  // API 控制器，支持多版本的 API 控制器
+│   │   │       └── v1 // v1 版本的 API 控制器
+│   │   │           ├── article_controller.go
+│   │   │           ├── auth
+│   │   │           │   ├── login_controller.go
+│   │   │           │   ├── signup_controller.go
+│   │   │           │   └── verify_code_controller.go
+│   │   │           ├── base_api_controller.go
+│   │   │           ├── category_controller.go
+│   │   └── middlewares // 中间件
+│   │       ├── auth_jwt.go
+│   │       ├── guest_jwt.go
+│   │       ├── limit.go
+│   │       ├── logger.go
+│   │       └── recovery.go
+│   ├── models // 数据模型
+│   │   ├── ent //  ent 资源文件
+│   │   ├── entgo_generate.go // 生成资源文件
+│   │   ├── migrate.go // 用于数据迁移
+│   │   ├── schema // 实体的定义以及与其他实体的关系
+│   │   │   └── user.go
+│   │   └── template // ent生成模版
+│   │       └── register.tmpl
+│   └── requests // 请求验证（支持表单、标头、Raw JSON、URL Query）
+│       ├── article_request.go
+│       ├── validators // 自定义验证规则
+│       │   ├── custom_rules.go
+│       │   └── custom_validators.go
+│       └── verify_code_request.go
+├── bootstrap // 程序各模块初始化
+│   ├── database.go
+│   ├── logger.go
+│   ├── oss.go
+│   ├── redis.go
+│   └── route.go
+├── config // 配置信息目录
+│   ├── app.go
+│   ├── captcha.go
+│   ├── config.go
+│   ├── database.go
+│   ├── jwt.go
+│   ├── log.go
+│   ├── mail.go
+│   ├── oss.go
+│   ├── redis.go
+│   ├── sms.go
+│   └── verifycode.go
+├── dao // 数据源(db/mysql、redis、cache、fs、se等)访问层/对象，直接和数据源打交道，封装并提供了数据源访问的各种接口。在这里配置、初始化各种dao
+│   └── dao.go
+├── main.go
+├── pkg // 内置辅助包
+
+│   ├── xx
+│   │   └── xx.go
+├── public                          // 静态文件存放目录
+│   ├── css
+│   ├── js
+│   └── uploads                     // 文件目录
+├── proto  // 下面维护了项目使用的proto文件以及根据它们所生成的go文件
+│   ├── app
+│   │   └── v1
+│   │       ├── article.pb.go
+│   │       ├── article.proto
+│   └── third_party // 
+├── routes // 路由
+│   └── api.go
+├── storage // 内部存储目录
+│   └── logs
+│       ├── {2023-07-20}.log
+├── third_party     // 依赖的第三方 proto文件
+└── tmp //临时文件存放
+├── .env                            // 环境变量文件
+├── .env.example                    // 环境变量示例文件
+├── .gitignore                      // git 配置文件
+├── .air.toml                       // air 配置文件
+├── .editorconfig                   // editorconfig 配置文件
+├── go.mod                          // Go Module 依赖配置文件
+├── go.sum                          // Go Module 模块版本锁定文件
+├── main.go                         // 程序主入口
+├── Makefile                        // 项目编译相关命令及脚本
+├── README.md                       // 项目介绍说明文档
+
+```
